@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b46">
+  <title>SkyCast — Live Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="SkyCast home">
+        <span class="brand-mark" aria-hidden="true">☼</span>
+        <span>skycast<span class="brand-dot">.</span></span>
+      </a>
+      <div class="top-note"><span class="live-dot"></span> LIVE WEATHER</div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">YOUR WEATHER, AT A GLANCE</p>
+        <h1>Find your <span>clear sky.</span></h1>
+        <p class="intro-copy">A little sunshine, a little rain — know what the day has in store.</p>
+      </section>
+
+      <form id="weather-form" class="search-form" novalidate>
+        <label class="sr-only" for="city-input">Search city</label>
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="city-input" type="search" placeholder="Search a city (e.g. Kolkata)" autocomplete="off" maxlength="80">
+        <button id="search-button" type="submit"><span>Search</span><span aria-hidden="true">→</span></button>
+      </form>
+
+      <p id="status" class="status" role="status" aria-live="polite">Search for a city to see its weather.</p>
+
+      <section id="weather-content" class="weather-content" hidden>
+        <article class="current-card">
+          <div class="current-top">
+            <div>
+              <p class="card-kicker">CURRENT WEATHER</p>
+              <h2 id="location-name">—</h2>
+              <p id="current-date" class="muted">—</p>
+            </div>
+            <span class="current-symbol" id="current-icon" aria-hidden="true">☀</span>
+          </div>
+          <div class="current-main">
+            <div class="temperature"><span id="current-temp">—</span><span class="degree">°C</span></div>
+            <div class="condition-wrap">
+              <p id="current-condition" class="condition">—</p>
+              <p class="muted">Feels like a fresh start.</p>
+            </div>
+          </div>
+          <div class="weather-details">
+            <div class="detail"><span class="detail-icon">↗</span><div><small>Latitude</small><strong id="latitude">—</strong></div></div>
+            <div class="detail"><span class="detail-icon">↘</span><div><small>Longitude</small><strong id="longitude">—</strong></div></div>
+            <div class="detail"><span class="detail-icon">◷</span><div><small>Local time</small><strong id="local-time">—</strong></div></div>
+          </div>
+        </article>
+
+        <section class="forecast-section">
+          <div class="section-heading">
+            <div><p class="card-kicker">PLAN AHEAD</p><h2>5-day forecast</h2></div>
+            <span class="forecast-tag">NEXT 5 DAYS</span>
+          </div>
+          <div id="forecast-grid" class="forecast-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <span>Made for brighter days.</span>
+      <span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></span>
+    </footer>
+  </div>
+</body>
+</html>
